@@ -1452,8 +1452,8 @@ export const recruiterFaqs: [string, string][] = [
 export const contactChannels = [
   {
     label: 'Email',
-    value: 'harshpariya195@gmail.com',
-    href: 'mailto:harshpariya195@gmail.com',
+    value: 'hpariya195@gmail.com',
+    href: 'mailto:hpariya195@gmail.com',
     key: 'mail',
   },
   {

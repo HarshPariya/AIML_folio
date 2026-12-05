@@ -218,16 +218,6 @@
   }
 }
 
-:root:has([data-announcement-bar]) {
-  --site-frame-top: 148px;
-}
-
-@media (max-width: 1099px) {
-  :root:has([data-announcement-bar]) {
-    --site-frame-top: 132px;
-  }
-}
-
 @layer base {
   * {
     box-sizing: border-box;

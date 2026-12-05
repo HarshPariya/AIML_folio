@@ -67,6 +67,9 @@ export default function ContactPage() {
       e.currentTarget.reset();
     } catch {
       setStatus('error');
+      setError(
+        `Could not reach the instant email relay — opening your mail app to send to ${siteConfig.email}.`
+      );
       const subject = encodeURIComponent(`Portfolio Inquiry: ${name}`);
       const body = encodeURIComponent(`${message}\n\n--\n${name} (${email})\n${company} ${role}`);
       window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;

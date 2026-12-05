@@ -14,7 +14,7 @@ export const siteConfig = {
   repoUrl: "https://github.com/HarshPariya/AIML_folio",
   avatar: "/harsh-pariya.jpg",
   locale: "en_US",
-  email: "harshpariya195@gmail.com",
+  email: "hpariya195@gmail.com",
   phone: "+91 96019 86209",
   location: "Ahmedabad, Gujarat, India",
   availability: "Open to AI/ML Engineer & Agentic AI Internships / Full-Time Roles",

@@ -15,7 +15,6 @@ import {
 import BrandLockup from './BrandLockup';
 import MegaMenuArt from './MegaMenuArt';
 import ThemeToggle from './ThemeToggle';
-import TopAnnouncementBar from './TopAnnouncementBar';
 import {
   introductions,
   megaMenuData,
@@ -84,7 +83,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const root = useRef<HTMLElement>(null);
-  const announcementRef = useRef<HTMLDivElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
   const closeMobile = useRef<HTMLButtonElement>(null);
@@ -116,16 +114,11 @@ export default function Navbar() {
     const header = root.current;
     if (!header) return;
     const measure = () => {
-      const announcementHeight = announcementRef.current?.offsetHeight ?? 0;
-      const announcementOffset = Math.max(
-        0,
-        announcementHeight ? announcementHeight + 8 - window.scrollY : 0
-      );
-      header.style.setProperty('--announcement-offset', `${announcementOffset}px`);
-      const navigationHeight = header.offsetHeight - announcementOffset;
+      header.style.setProperty('--announcement-offset', '0px');
+      const navigationHeight = header.offsetHeight;
       document.documentElement.style.setProperty(
         '--site-frame-top',
-        `${navigationHeight + (announcementHeight ? announcementHeight + 8 : 0) + 14}px`
+        `${navigationHeight + 14}px`
       );
       document.documentElement.style.setProperty(
         '--site-header-bottom',
@@ -134,7 +127,6 @@ export default function Navbar() {
     };
     const observer = new ResizeObserver(measure);
     observer.observe(header);
-    if (announcementRef.current) observer.observe(announcementRef.current);
     measure();
     window.addEventListener('scroll', measure, { passive: true });
     window.addEventListener('resize', measure);
@@ -233,9 +225,6 @@ export default function Navbar() {
 
   return (
     <>
-      <div ref={announcementRef} className={styles.announcementSlot}>
-        <TopAnnouncementBar />
-      </div>
       <header
         data-site-header
         ref={root}

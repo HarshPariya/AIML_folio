@@ -110,6 +110,9 @@ export default function HomeSections() {
       e.currentTarget.reset();
     } catch {
       setFormState('error');
+      setFormError(
+        `Could not reach the instant email relay — opening your mail app to send to ${siteConfig.email}.`
+      );
       const subject = encodeURIComponent(`Portfolio Inquiry: ${name}`);
       const body = encodeURIComponent(`${message}\n\n--\n${name} (${email})\n${company} ${role}`);
       window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
@@ -282,6 +285,7 @@ export default function HomeSections() {
                 status={project.type === 'agentic' ? 'Agentic AI' : project.type === 'ml' ? 'ML & Vision' : 'Full-Stack'}
                 url={project.links.demo || project.links.github}
                 caption={`${project.category} · Live deployment preview`}
+                priority={index === 0}
               />
 
               <div className={styles.projectBody}>

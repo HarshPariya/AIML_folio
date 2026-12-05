@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Github, Search } from 'lucide-react';
 import { projects } from '@/lib/data';
 import ProjectPreview from '@/components/home/ProjectPreview';
@@ -34,21 +33,30 @@ const TABS: { id: Tab; label: string; desc: string }[] = [
 ];
 
 export default function ProjectsClient() {
-  const searchParams = useSearchParams();
-  const initialParam = searchParams.get('tab');
-  const [activeTab, setActiveTab] = useState<Tab>(
-    initialParam === 'agentic' || initialParam === 'ml' || initialParam === 'dev'
-      ? initialParam
-      : 'all'
-  );
+  const [activeTab, setActiveTab] = useState<Tab>('all');
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    const t = searchParams.get('tab');
-    if (t === 'agentic' || t === 'ml' || t === 'dev' || t === 'all') {
-      setActiveTab(t);
-    }
-  }, [searchParams]);
+    const syncFromUrl = () => {
+      const t = new URLSearchParams(window.location.search).get('tab');
+      if (t === 'agentic' || t === 'ml' || t === 'dev' || t === 'all') {
+        setActiveTab(t);
+      } else {
+        setActiveTab('all');
+      }
+    };
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, []);
+
+  const handleTabChange = (tab: Tab) => {
+    setActiveTab(tab);
+    const url = new URL(window.location.href);
+    if (tab === 'all') url.searchParams.delete('tab');
+    else url.searchParams.set('tab', tab);
+    window.history.replaceState(null, '', url.toString());
+  };
 
   const counts: Record<Tab, number> = {
     all: projects.length,
@@ -105,7 +113,7 @@ export default function ProjectsClient() {
               type="button"
               role="tab"
               aria-selected={activeTab === t.id}
-              onClick={() => setActiveTab(t.id)}
+              onClick={() => handleTabChange(t.id)}
               className={`${styles.filterBtn} ${activeTab === t.id ? styles.filterBtnActive : ''}`}
             >
               <span>{t.label}</span>
@@ -155,6 +163,7 @@ export default function ProjectsClient() {
                 }
                 url={project.links.demo || project.links.github}
                 caption={`${project.category} · Live deployment`}
+                priority={index === 0}
               />
 
               <div className={styles.projectBody}>

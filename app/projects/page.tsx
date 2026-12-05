@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import ProjectsClient from './ProjectsClient';
 
@@ -9,15 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-6xl px-6 py-16 text-sm text-[var(--muted)]">
-          Loading projects...
-        </div>
-      }
-    >
-      <ProjectsClient />
-    </Suspense>
-  );
+  return <ProjectsClient />;
 }

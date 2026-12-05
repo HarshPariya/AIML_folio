@@ -7,12 +7,14 @@ export default function ProjectPreview({
   status,
   url,
   caption = 'Live production deployment screenshot',
+  priority = false,
 }: {
   image: string;
   alt: string;
   status: string;
   url?: string;
   caption?: string;
+  priority?: boolean;
 }) {
   let hostname = 'harshpariya.dev';
   if (url) {
@@ -37,6 +39,8 @@ export default function ProjectPreview({
           width={1440}
           height={900}
           unoptimized
+          priority={priority}
+          loading={priority ? undefined : 'lazy'}
           sizes="(max-width: 760px) 92vw, (max-width: 1100px) 60vw, 50vw"
         />
       </div>
