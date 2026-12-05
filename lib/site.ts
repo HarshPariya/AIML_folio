@@ -1,48 +1,52 @@
 /**
- * Global site configuration - single source of truth for identity, SEO,
- * and social links. Update values here to propagate everywhere.
+ * Global site configuration — single source of truth for Harsh Pariya's
+ * AI/ML & Agentic Engineering identity, SEO, links, and credentials.
  */
 export const siteConfig = {
   name: "Harsh Pariya",
-  role: "Agentic AI & Generative AI Engineer",
-  shortRole: "Agentic AI Engineer",
-  tagline: "Building Autonomous Multi-Agent Systems & Production AI",
+  role: "Agentic AI & Machine Learning Engineer",
+  shortRole: "AI / ML Engineer",
+  brandTagline: "AI / ML / AGENTIC ENGINEERING",
+  tagline: "Production AI. Autonomous systems.",
   description:
-    "Harsh Pariya - Agentic AI & Generative AI Engineer specializing in Autonomous Multi-Agent Systems, LangGraph, Model Context Protocol (MCP), LLMs, and Production RAG pipelines.",
-  // Update this to your production domain before deploying.
+    "Harsh Pariya — AI/ML & Agentic Engineering portfolio. Building autonomous multi-agent LangGraph systems, Model Context Protocol (MCP) tools, production RAG pipelines, and full-stack ML applications.",
   url: "https://www.harshpariya.dev",
-  ogImage: "/og",
+  repoUrl: "https://github.com/HarshPariya/AIML_folio",
   avatar: "/harsh-pariya.jpg",
   locale: "en_US",
   email: "harshpariya195@gmail.com",
   phone: "+91 96019 86209",
   location: "Ahmedabad, Gujarat, India",
-  availability: "Open to Agentic AI & ML Roles",
+  availability: "Open to AI/ML Engineer & Agentic AI Internships / Full-Time Roles",
   resumeUrl: "/Harsh-Pariya-Resume.pdf",
+  educationShort: "B.Tech CSE · Rai University (8.98 CGPA)",
+  githubUsername: "HarshPariya",
   keywords: [
+    "Harsh Pariya",
     "AI Engineer",
     "Machine Learning Engineer",
-    "Deep Learning Engineer",
-    "Generative AI Engineer",
-    "LLM Engineer",
-    "Data Scientist",
-    "AI Researcher",
-    "Harsh Pariya",
-    "Python",
+    "Agentic AI Engineer",
+    "LangGraph",
+    "Model Context Protocol",
+    "MCP",
+    "RAG",
+    "Deep Learning",
+    "NLP",
+    "Computer Vision",
     "PyTorch",
     "TensorFlow",
-    "Computer Vision",
-    "NLP",
-    "RAG",
+    "Next.js",
+    "FastAPI",
   ],
   links: {
     github: "https://github.com/HarshPariya",
     linkedin: "https://linkedin.com/in/harsh-pariya",
     twitter: "https://x.com/harshpariya_01",
     instagram: "https://instagram.com/_harshpariya_01",
-    currentPortfolio: "https://folioharshdev.vercel.app/",
+    kaggle: "https://www.kaggle.com/harshpariya",
+    huggingface: "https://huggingface.co/HarshPariya",
+    portfolio: "https://www.harshpariya.dev",
   },
-  githubUsername: "HarshPariya",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

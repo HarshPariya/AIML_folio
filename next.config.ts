@@ -4,13 +4,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
-  transpilePackages: ["framer-motion", "lucide-react"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "github-readme-stats.vercel.app" },
-      { protocol: "https", hostname: "github-readme-streak-stats.herokuapp.com" },
       { protocol: "https", hostname: "ghchart.rshah.org" },
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
     ],

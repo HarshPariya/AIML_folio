@@ -1,7 +1,7 @@
-import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/site";
+import { ImageResponse } from 'next/og';
+import { siteConfig } from '@/lib/site';
 
-export const runtime = "edge";
+export const runtime = 'edge';
 
 const size = { width: 1200, height: 630 };
 
@@ -10,71 +10,72 @@ export async function GET() {
     (
       <div
         style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px",
-          background: "#05060a",
-          backgroundImage:
-            "radial-gradient(900px circle at 15% 0%, rgba(124,92,255,0.28), transparent 55%), radial-gradient(900px circle at 100% 100%, rgba(34,211,238,0.20), transparent 55%)",
-          color: "#e9ecf5",
-          fontFamily: "sans-serif",
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '72px',
+          background: '#fafafa',
+          color: '#18181b',
+          fontFamily: 'sans-serif',
+          border: '12px solid #0059B3',
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <div
             style={{
               width: 60,
               height: 60,
-              borderRadius: 18,
-              background: "linear-gradient(135deg,#7c5cff,#a855f7,#f472b6)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 30,
+              borderRadius: 14,
+              background: '#0059B3',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 28,
               fontWeight: 800,
-              letterSpacing: -2,
-              color: "#ffffff",
+              color: '#ffffff',
             }}
           >
             HP
           </div>
-          <div style={{ fontSize: 26, color: "#9aa3b8" }}>Harsh Pariya</div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div
-            style={{
-              fontSize: 30,
-              color: "#22d3ee",
-              letterSpacing: 4,
-              textTransform: "uppercase",
-            }}
-          >
-            {siteConfig.role}
-          </div>
-          <div style={{ fontSize: 70, fontWeight: 700, lineHeight: 1.05, maxWidth: 920 }}>
-            Building Intelligent Systems with AI &amp; Machine Learning
+          <div style={{ fontSize: 24, color: '#52525b', letterSpacing: 2 }}>
+            AI / ML / AGENTIC ENGINEERING
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 34, fontWeight: 600 }}>{siteConfig.name}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div
             style={{
-              fontSize: 24,
-              color: "#9aa3b8",
-              display: "flex",
-              gap: 24,
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 16,
+              fontSize: 64,
+              fontWeight: 700,
+              lineHeight: 1.06,
+              letterSpacing: -2,
             }}
           >
-            <span>LLMs</span>
-            <span>·</span>
-            <span>Deep Learning</span>
-            <span>·</span>
-            <span>GenAI</span>
+            <span>Production AI.</span>
+            <span style={{ color: '#0059B3' }}>Autonomous systems.</span>
+          </div>
+          <div style={{ fontSize: 28, color: '#52525b', maxWidth: 920 }}>
+            {`${siteConfig.role} · LangGraph, Model Context Protocol (MCP), Production RAG & Deep Learning`}
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            borderTop: '2px solid #e4e4e7',
+            paddingTop: 28,
+          }}
+        >
+          <div style={{ fontSize: 30, fontWeight: 700 }}>{siteConfig.name}</div>
+          <div style={{ fontSize: 22, color: '#0059B3', fontWeight: 600 }}>
+            17+ Projects · 1,900+ GitHub Contributions · 8.98 CGPA
           </div>
         </div>
       </div>

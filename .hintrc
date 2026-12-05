@@ -1,0 +1,21 @@
+{
+  "extends": ["development"],
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Edge versions",
+    "last 2 Firefox versions",
+    "Safari >= 16.4",
+    "iOS >= 16.4"
+  ],
+  "hints": {
+    "compat-api/css": [
+      "default",
+      {
+        "ignore": []
+      }
+    ],
+    "detect-css-reflows/composite": "off",
+    "detect-css-reflows/paint": "off",
+    "detect-css-reflows/layout": "off"
+  }
+}

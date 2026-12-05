@@ -1,14 +1,23 @@
-import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
-import ProjectsPageClient from "./projects-client";
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import ProjectsClient from './ProjectsClient';
 
-export const metadata: Metadata = buildMetadata({
-  title: "Projects",
+export const metadata: Metadata = {
+  title: 'Projects',
   description:
-    "Projects by Harsh Pariya - Resume Screening AI, Fake News Detection, California House Price Predictor, SquidAI, Campus Navigation, TravelGo, and more. Each with a live demo, GitHub source, and full case study.",
-  alternates: { canonical: "/projects" },
-});
+    'Explore 17+ deployed Agentic AI, Machine Learning, Deep Learning, NLP, and Full-Stack applications built by Harsh Pariya.',
+};
 
 export default function ProjectsPage() {
-  return <ProjectsPageClient />;
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-6xl px-6 py-16 text-sm text-[var(--muted)]">
+          Loading projects...
+        </div>
+      }
+    >
+      <ProjectsClient />
+    </Suspense>
+  );
 }
