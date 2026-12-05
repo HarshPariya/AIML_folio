@@ -43,8 +43,6 @@ export const siteConfig = {
     linkedin: "https://linkedin.com/in/harsh-pariya",
     twitter: "https://x.com/harshpariya_01",
     instagram: "https://instagram.com/_harshpariya_01",
-    kaggle: "https://www.kaggle.com/harshpariya",
-    huggingface: "https://huggingface.co/HarshPariya",
     portfolio: "https://www.harshpariya.dev",
   },
 } as const;

@@ -18,11 +18,8 @@ import {
   Linkedin,
   Mail,
   Phone,
-  Send,
   ShieldCheck,
   Terminal,
-  Trophy,
-  Box,
 } from 'lucide-react';
 import {
   aboutParagraphs,
@@ -38,6 +35,7 @@ import {
   testimonials,
 } from '@/lib/data';
 import { siteConfig } from '@/lib/site';
+import ContactForm from '@/components/ContactForm';
 import ProjectPreview from './ProjectPreview';
 import LiveMLSection from './LiveMLSection';
 import AILifecycle from './AILifecycle';
@@ -57,16 +55,12 @@ const CHANNEL_ICONS: Record<string, React.ComponentType<{ size?: number }>> = {
   mail: Mail,
   linkedin: Linkedin,
   github: Github,
-  kaggle: Trophy,
-  hf: Box,
   twitter: Terminal,
   phone: Phone,
 };
 
 export default function HomeSections() {
   const [activeTab, setActiveTab] = useState<FilterTab>('featured');
-  const [formState, setFormState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const [formError, setFormError] = useState<string | null>(null);
 
   const visibleProjects =
     activeTab === 'featured'
@@ -74,50 +68,6 @@ export default function HomeSections() {
       : activeTab === 'all'
         ? projects
         : projects.filter((p) => p.type === activeTab);
-
-  async function handleContactSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setFormError(null);
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get('name') ?? '').trim();
-    const email = String(data.get('email') ?? '').trim();
-    const company = String(data.get('company') ?? '').trim();
-    const role = String(data.get('role') ?? '').trim();
-    const message = String(data.get('message') ?? '').trim();
-
-    if (name.length < 2) {
-      setFormError('Please enter your name.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFormError('Please enter a valid email address.');
-      return;
-    }
-    if (message.length < 10) {
-      setFormError('Please share at least a short message (10+ characters).');
-      return;
-    }
-
-    setFormState('sending');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, company, role, message }),
-      });
-      if (!res.ok) throw new Error('Request failed');
-      setFormState('sent');
-      e.currentTarget.reset();
-    } catch {
-      setFormState('error');
-      setFormError(
-        `Could not reach the instant email relay — opening your mail app to send to ${siteConfig.email}.`
-      );
-      const subject = encodeURIComponent(`Portfolio Inquiry: ${name}`);
-      const body = encodeURIComponent(`${message}\n\n--\n${name} (${email})\n${company} ${role}`);
-      window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
-    }
-  }
 
   return (
     <div className={styles.content}>
@@ -675,74 +625,7 @@ export default function HomeSections() {
             })}
           </div>
 
-          <form className={styles.contactFormCard} onSubmit={handleContactSubmit} noValidate>
-            <div className={styles.formRow}>
-              <div className={styles.fieldGroup}>
-                <label htmlFor="home-name">Name</label>
-                <input id="home-name" name="name" type="text" placeholder="Your name" required />
-              </div>
-              <div className={styles.fieldGroup}>
-                <label htmlFor="home-email">Email</label>
-                <input
-                  id="home-email"
-                  name="email"
-                  type="email"
-                  placeholder="you@company.com"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className={styles.formRow}>
-              <div className={styles.fieldGroup}>
-                <label htmlFor="home-company">Company / Organization</label>
-                <input
-                  id="home-company"
-                  name="company"
-                  type="text"
-                  placeholder="Optional"
-                />
-              </div>
-              <div className={styles.fieldGroup}>
-                <label htmlFor="home-role">Role / Opportunity</label>
-                <input
-                  id="home-role"
-                  name="role"
-                  type="text"
-                  placeholder="AI/ML Intern, Engineer, etc."
-                />
-              </div>
-            </div>
-
-            <div className={styles.fieldGroup}>
-              <label htmlFor="home-message">Message</label>
-              <textarea
-                id="home-message"
-                name="message"
-                rows={4}
-                placeholder="Share role details, interview availability, or project context..."
-                required
-              />
-            </div>
-
-            {formError && (
-              <p className="mb-3 text-xs font-medium text-rose-500">{formError}</p>
-            )}
-            {formState === 'sent' && (
-              <p className="mb-3 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                Message delivered! I&apos;ll reply promptly at {siteConfig.email}.
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={formState === 'sending'}
-              className={styles.submitBtn}
-            >
-              <Send size={15} />
-              {formState === 'sending' ? 'Sending...' : 'Send Message'}
-            </button>
-          </form>
+          <ContactForm idPrefix="home" messageRows={4} />
         </div>
       </section>
     </div>

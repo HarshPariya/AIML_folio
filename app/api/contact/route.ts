@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { siteConfig } from '@/lib/site';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 interface Payload {
   name?: string;
@@ -11,32 +11,48 @@ interface Payload {
   message?: string;
 }
 
-const DEFAULT_FROM = 'Portfolio <onboarding@resend.dev>';
+const DEFAULT_FROM_ADDR = 'onboarding@resend.dev';
 
 function isValid(p: Payload) {
   return (
     typeof p.name === 'string' &&
     p.name.trim().length >= 2 &&
     typeof p.email === 'string' &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email) &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim()) &&
     typeof p.message === 'string' &&
-    p.message.trim().length >= 10
+    p.message.trim().length >= 5
   );
+}
+
+function extractEmailAddress(value: string | undefined): string {
+  if (!value) return DEFAULT_FROM_ADDR;
+  const match = value.match(/<([^>]+)>/);
+  const addr = (match ? match[1] : value).trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr) ? addr : DEFAULT_FROM_ADDR;
+}
+
+function buildFromHeader(senderName: string, fromAddress: string): string {
+  const safeName =
+    senderName.replace(/["<>@\r\n;,]/g, ' ').replace(/\s+/g, ' ').trim() ||
+    'Portfolio Visitor';
+  return `${safeName} via Portfolio <${fromAddress}>`;
 }
 
 async function sendViaResend(
   apiKey: string,
-  from: string,
+  fromAddress: string,
   to: string,
-  payload: Required<Pick<Payload, 'name' | 'email' | 'message'>> & Pick<Payload, 'company' | 'role'>
+  payload: Required<Pick<Payload, 'name' | 'email' | 'message'>> &
+    Pick<Payload, 'company' | 'role'>
 ) {
   const { name, email, company, role, message } = payload;
   const text = [
-    `New portfolio contact / hire message`,
-    `Name: ${name}`,
-    `Email: ${email}`,
+    `New portfolio contact / hire inquiry`,
+    `----------------------------------`,
+    `From: ${name} <${email}>`,
     company ? `Company: ${company}` : null,
     role ? `Role / Opportunity: ${role}` : null,
+    `Reply-To: ${email}`,
     ``,
     `Message:`,
     message,
@@ -51,19 +67,22 @@ async function sendViaResend(
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from,
+      from: buildFromHeader(name, fromAddress),
       to: [to],
       reply_to: email,
-      subject: `Portfolio Inquiry from ${name}${company ? ` (${company})` : ''}`,
+      subject: `Portfolio Inquiry from ${name}${company ? ` (${company})` : ''} <${email}>`,
       text,
       html: `
-        <h2>New portfolio inquiry</h2>
-        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        ${company ? `<p><strong>Company:</strong> ${escapeHtml(company)}</p>` : ''}
-        ${role ? `<p><strong>Role / Opportunity:</strong> ${escapeHtml(role)}</p>` : ''}
-        <p><strong>Message:</strong></p>
-        <p>${escapeHtml(message).replace(/\n/g, '<br/>')}</p>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; padding: 20px; border: 1px solid #e4e4e7; border-radius: 10px;">
+          <h2 style="margin: 0 0 14px; color: #0059B3;">New Hire / Contact Message</h2>
+          <p style="margin: 6px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p style="margin: 6px 0;"><strong>Sender Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+          ${company ? `<p style="margin: 6px 0;"><strong>Company:</strong> ${escapeHtml(company)}</p>` : ''}
+          ${role ? `<p style="margin: 6px 0;"><strong>Role / Opportunity:</strong> ${escapeHtml(role)}</p>` : ''}
+          <hr style="border: 0; border-top: 1px solid #e4e4e7; margin: 16px 0;" />
+          <p style="margin: 0 0 6px;"><strong>Message:</strong></p>
+          <p style="margin: 0; white-space: pre-wrap; line-height: 1.6;">${escapeHtml(message).replace(/\n/g, '<br/>')}</p>
+        </div>
       `,
     }),
   });
@@ -74,11 +93,17 @@ export async function POST(req: Request) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ ok: false, error: 'Invalid JSON' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'Invalid request payload' }, { status: 400 });
   }
 
   if (!isValid(body)) {
-    return NextResponse.json({ ok: false, error: 'Validation failed' }, { status: 422 });
+    return NextResponse.json(
+      {
+        ok: false,
+        error: 'Please provide your name, a valid email address, and a message (5+ chars).',
+      },
+      { status: 422 }
+    );
   }
 
   const name = body.name!.trim();
@@ -86,20 +111,20 @@ export async function POST(req: Request) {
   const company = body.company?.trim();
   const role = body.role?.trim();
   const message = body.message!.trim();
-  const toEmail = process.env.CONTACT_TO ?? siteConfig.email;
-  const RESEND_API_KEY = process.env.RESEND_API_KEY?.trim();
+  const toEmail = process.env.CONTACT_TO?.trim() || siteConfig.email;
+  const resendKey = process.env.RESEND_API_KEY?.trim();
 
-  if (!RESEND_API_KEY) {
+  if (!resendKey) {
     console.error('[contact] RESEND_API_KEY is not configured');
     return NextResponse.json(
-      { ok: false, error: 'Email service unavailable' },
+      { ok: false, error: 'Email relay not configured' },
       { status: 503 }
     );
   }
 
-  const primaryFrom = process.env.CONTACT_FROM?.trim() || DEFAULT_FROM;
+  const primaryAddr = extractEmailAddress(process.env.CONTACT_FROM);
   try {
-    let res = await sendViaResend(RESEND_API_KEY, primaryFrom, toEmail, {
+    let res = await sendViaResend(resendKey, primaryAddr, toEmail, {
       name,
       email,
       company,
@@ -107,9 +132,8 @@ export async function POST(req: Request) {
       message,
     });
 
-    // Fallback to verified Resend onboarding sender if custom CONTACT_FROM domain isn't verified yet.
-    if (!res.ok && primaryFrom !== DEFAULT_FROM && (res.status === 403 || res.status === 422)) {
-      res = await sendViaResend(RESEND_API_KEY, DEFAULT_FROM, toEmail, {
+    if (!res.ok && primaryAddr !== DEFAULT_FROM_ADDR && (res.status === 403 || res.status === 422)) {
+      res = await sendViaResend(resendKey, DEFAULT_FROM_ADDR, toEmail, {
         name,
         email,
         company,
@@ -126,7 +150,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'Delivery failed' }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true, to: toEmail });
+  return NextResponse.json({ ok: true, to: toEmail, from: email });
 }
 
 function escapeHtml(s: string) {

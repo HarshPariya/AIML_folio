@@ -1469,18 +1469,6 @@ export const contactChannels = [
     key: 'github',
   },
   {
-    label: 'Kaggle',
-    value: 'kaggle.com/harshpariya',
-    href: 'https://www.kaggle.com/harshpariya',
-    key: 'kaggle',
-  },
-  {
-    label: 'Hugging Face',
-    value: 'huggingface.co/HarshPariya',
-    href: 'https://huggingface.co/HarshPariya',
-    key: 'hf',
-  },
-  {
     label: 'X / Twitter',
     value: '@harshpariya_01',
     href: 'https://x.com/harshpariya_01',

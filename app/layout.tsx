@@ -78,8 +78,6 @@ export default function RootLayout({
       siteConfig.links.github,
       siteConfig.links.linkedin,
       siteConfig.links.twitter,
-      siteConfig.links.kaggle,
-      siteConfig.links.huggingface,
     ],
   };
 

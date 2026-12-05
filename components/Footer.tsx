@@ -40,8 +40,6 @@ const groups = [
       ['Email', `mailto:${siteConfig.email}`],
       ['LinkedIn', siteConfig.links.linkedin],
       ['GitHub', siteConfig.links.github],
-      ['Kaggle', siteConfig.links.kaggle],
-      ['Hugging Face', siteConfig.links.huggingface],
       ['Contact Page', '/contact'],
     ],
   },
